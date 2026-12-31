@@ -73,8 +73,13 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | Ticket | Dépend de | |
 | --- | --- | --- |
 | #35 Stockage des fichiers | #15, #61 |  |
-| #62 S3, WebDAV et SFTP | #35 |  |
-| #63 Dropbox, Google Drive et OneDrive | #62, #23 | sensible |
+| #62 Connecteur S3 | #35 |  |
+| #69 Connecteur WebDAV | #35 |  |
+| #70 Connecteur SFTP | #35 |  |
+| #63 Autorisation des fournisseurs | #35, #23, #27 | sensible |
+| #71 Connecteur Dropbox | #63 |  |
+| #72 Connecteur Google Drive | #63 |  |
+| #73 Connecteur OneDrive | #63 |  |
 | #64 Changer de stockage | #62, #37 |  |
 
 **Lecture des factures** (#6) : Pré-remplir la fiche sans jamais inventer une valeur.
@@ -118,7 +123,7 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | Ticket | Dépend de | |
 | --- | --- | --- |
 | #53 Image et `docker compose` d'installation | #50, #52 |  |
-| #54 Guide d'installation, sauvegarde et mise à jour | #53, #63, #64, #65 |  |
+| #54 Guide d'installation, sauvegarde et mise à jour | #53, #64, #65 |  |
 
 **Ouverture du code** (#12) : Rendre le dépôt public sans regret.
 

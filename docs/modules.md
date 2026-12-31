@@ -6,7 +6,7 @@ PlaceBudget ne dépend d'aucun fournisseur. Ce qui parle à l'extérieur est une
 
 | Brique | V1 | Par défaut | Ensuite |
 | --- | --- | --- | --- |
-| Stockage | `local`, `s3`, `webdav`, `sftp`, `dropbox`, `drive`, `onedrive` | `local` | Tout ce que rclone sait faire, à la demande |
+| Stockage | `local`, `s3`, `webdav`, `sftp`, `dropbox`, `drive`, `onedrive` | `local` | D'autres connecteurs, à la demande |
 | Lecture des factures | `none`, `mistral`, `openai` (toute API compatible) | `none` | |
 | Notifications | `smtp` | `smtp` | Webhook, ntfy |
 | Clé racine | `file` | `file` | Coffre-fort externe |
@@ -25,15 +25,26 @@ PlaceBudget ne dépend d'aucun fournisseur. Ce qui parle à l'extérieur est une
 
 ## Stockage
 
-`local` est écrit dans le projet. Les autres passent par [rclone](https://rclone.org), écrit en Go et sous licence MIT, intégré comme bibliothèque. Un essai du 31/12/2026 avec rclone 1.76.1 donne un binaire de 26 Mo, sans dépendance système, avec six connecteurs.
+**Un connecteur par fournisseur**, écrit dans le projet, dans son propre dossier. Chacun parle directement à l'API du fournisseur, avec la bibliothèque standard quand c'est raisonnable.
 
 L'interface est volontairement minuscule, pour que tous les stockages la respectent : écrire, lire, supprimer, lister. Pas de lien signé, pas de métadonnées, pas de renommage.
 
-- Les noms sont opaques, en minuscules et sans caractère spécial : Dropbox, par exemple, ne distingue pas les majuscules.
+- L'écriture rend une référence, conservée avec le document : Google Drive, par exemple, désigne un fichier par un numéro et accepte deux fichiers du même nom.
+- Les noms sont opaques, en minuscules et sans caractère spécial : tous les fournisseurs ne distinguent pas les majuscules.
 - Le stockage ne reçoit que du contenu chiffré.
-- rclone n'est importé que par `internal/modules/storage`, à une version figée.
+- Panne passagère, quota atteint et accès refusé sont trois erreurs communes à tous les connecteurs.
 
-**Dropbox, Drive et OneDrive** demandent une autorisation dans un navigateur. L'administrateur crée sa propre application chez le fournisseur : les identifiants partagés de rclone ne sont pas une base fiable, et ceux de Google Drive sont en cours de retrait. Le jeton obtenu est renouvelé régulièrement : il est conservé en base, chiffré, pas dans un fichier.
+| Connecteur | Accès demandé | Essais |
+| --- | --- | --- |
+| `local` | Un dossier | CI |
+| `s3` | Un préfixe dans un bucket | CI, serveur S3 libre |
+| `webdav` | Un dossier | CI, serveur Nextcloud |
+| `sftp` | Un dossier | CI, serveur OpenSSH |
+| `dropbox` | Le dossier de l'application | CI, faux serveur ; vrai compte à la main |
+| `drive` | Les seuls fichiers créés par l'application | CI, faux serveur ; vrai compte à la main |
+| `onedrive` | Le dossier de l'application | CI, faux serveur ; vrai compte à la main |
+
+**Dropbox, Drive et OneDrive** demandent une autorisation dans un navigateur. Cette partie est commune aux trois. L'administrateur crée sa propre application chez le fournisseur. Le jeton obtenu est conservé en base, chiffré, et renouvelé automatiquement.
 
 **Changer de stockage** : chaque document sait où il se trouve. `placebudget storage migrate` copie les fichiers vers le nouveau stockage, vérifie chacun, puis bascule. L'application reste utilisable.
 

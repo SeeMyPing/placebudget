@@ -31,7 +31,7 @@ internal/
   jobs/               tâches de fond et planification
   web/                pages, templates, fichiers statiques
   modules/            briques interchangeables, une par sous-dossier
-    storage/          local, rclone
+    storage/          local, s3, webdav, sftp, dropbox, drive, onedrive
     reader/           none, mistral, openai
     notify/           smtp
     rootkey/          file

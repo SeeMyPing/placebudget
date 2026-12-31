@@ -10,12 +10,12 @@ Les décisions priment sur la spec.
 | N-02 | Distribution | Application open source, à héberger soi-même. Un service hébergé sera peut-être étudié plus tard : rien n'est construit pour lui. |
 | N-03, N-04, N-07 | Portail d'abonnement, conteneurs serverless, vente par espace | **Abandonnés** avec N-02. |
 | N-11 | Neutralité | Aucun fournisseur imposé. Stockage, lecture des factures et notifications sont des briques au choix de l'administrateur. Voir [modules.md](modules.md). |
+| N-12 | Connecteurs de stockage | Un connecteur par fournisseur, écrit dans le projet. Pas de rclone. Choix du propriétaire. |
 
 Choix techniques qui en découlent :
 
 | ID | Sujet | Choix |
 | --- | --- | --- |
-| N-12 | Stockages | `local` écrit dans le projet, tous les autres par rclone intégré comme bibliothèque, plutôt qu'un connecteur par fournisseur à maintenir. |
 | N-13 | Trajet des fichiers | Toujours par l'application : même parcours pour tous les stockages. |
 | N-14 | Base | PostgreSQL seulement. |
 | N-15 | Portée du choix | Un stockage par instance, pas un par utilisateur. Chaque document note où il se trouve : le choix par espace restera possible. |
