@@ -2,7 +2,7 @@
 
 Déposez une facture ou un ticket : PlaceBudget en extrait l'achat, calcule les garanties applicables et vous prévient par e-mail avant qu'elles se terminent.
 
-> **En conception.** Il n'y a pas encore de code. Le plan est dans les [tickets](../../issues), par épopée.
+> **En construction.** Le programme démarre, mais ne fait encore rien d'utile. Le plan est dans les [tickets](../../issues), par épopée.
 
 Application open source, à héberger soi-même. **Aucun fournisseur n'est imposé** : vous choisissez où vont vos fichiers et qui lit vos factures.
 
@@ -13,6 +13,18 @@ Application open source, à héberger soi-même. **Aucun fournisseur n'est impos
 | E-mails | N'importe quel serveur SMTP |
 
 Les fichiers sont chiffrés avant d'être confiés au stockage, quel qu'il soit.
+
+## Lancer le programme
+
+Avec Go 1.25 ou plus récent :
+
+```sh
+go run ./cmd/placebudget
+```
+
+`http://localhost:8080/healthz` répond alors 200.
+
+La configuration se lit dans l'environnement. Toutes les variables sont décrites dans [.env.example](.env.example).
 
 ## Documentation
 
