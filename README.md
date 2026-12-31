@@ -16,7 +16,7 @@ Les fichiers sont chiffrés avant d'être confiés au stockage, quel qu'il soit.
 
 ## Lancer le programme
 
-Avec Go 1.25 ou plus récent :
+Avec Go 1.26 ou plus récent :
 
 ```sh
 go run ./cmd/placebudget
