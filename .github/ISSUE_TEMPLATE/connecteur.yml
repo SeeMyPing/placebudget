@@ -1,0 +1,32 @@
+name: Connecteur
+description: Un nouveau fournisseur de stockage, de lecture de factures, d'envoi ou de SMS.
+labels: [connecteur]
+body:
+  - type: input
+    id: fournisseur
+    attributes:
+      label: Fournisseur
+    validations: { required: true }
+  - type: dropdown
+    id: brique
+    attributes:
+      label: Brique
+      options: [Stockage, Lecture des factures, Notifications, SMS, Clé racine, Autre]
+    validations: { required: true }
+  - type: input
+    id: documentation
+    attributes:
+      label: Documentation officielle de l'API
+    validations: { required: true }
+  - type: textarea
+    id: essai
+    attributes:
+      label: Comment l'essayer
+      description: Offre gratuite, serveur libre à lancer en conteneur, compte de test…
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: Je peux l'écrire (voir « Ajouter une brique » dans `docs/modules.md`).
+        - label: Je peux l'essayer sur un vrai compte.
