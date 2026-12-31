@@ -106,7 +106,7 @@ Rien d'autre. Pas de recherche avancée, pas de filtres multiples, pas de vues p
 
 Une **page de présentation** accueille le visiteur non connecté : ce que fait le produit, à qui il s'adresse, et l'accès à l'inscription.
 
-Elle reste sobre : une promesse, une démonstration du parcours de dépôt, un bouton. Sur une instance auto-hébergée, elle peut être remplacée par la page de connexion.
+Elle reste sobre : une promesse, une démonstration du parcours de dépôt, un bouton. Par défaut, une instance affiche directement la page de connexion : la page de présentation s'active par configuration.
 
 ### P3 — Recevoir une alerte
 
@@ -173,11 +173,11 @@ Le document n'est jamais stocké en double.
 
 Le PDF à texte natif reste le cas le plus fiable et le plus fréquent sur les gros achats. La photo est le cas le plus difficile, et celui qui décide de la qualité perçue du produit.
 
-### Moteur retenu
+### Moteur de lecture
 
-**Mistral**, prestataire français, données traitées en Europe. La facture lui est transmise en clair : c'est dit à l'utilisateur (voir [chiffrement.md](chiffrement.md)).
+**Au choix de l'administrateur** : aucun, Mistral, ou toute API compatible OpenAI, y compris un modèle qui tourne chez lui. Sans moteur, le document est conservé et les champs sont saisis à la main. Voir [modules.md](modules.md).
 
-Sur une instance auto-hébergée, l'administrateur fournit sa propre clé Mistral, ou s'en passe : le document est alors conservé et les champs sont saisis à la main.
+Quand la facture part chez un prestataire, elle lui est transmise en clair : c'est dit à l'utilisateur.
 
 Le moteur est isolé derrière une interface interne. Changer de fournisseur ne doit jamais toucher au reste de l'application.
 
@@ -321,7 +321,7 @@ Pas de relance pour inciter à saisir des biens, pas de rappel d'inactivité, pa
 
 Liste explicite de ce qui ne figure pas dans la première version livrable.
 
-**Ce n'est pas une exclusion définitive, c'est un séquencement.** La V1 est un jalon de développement destiné à sortir vite un produit utilisable .
+**Ce n'est pas une exclusion définitive, c'est un séquencement.** La V1 est un jalon de développement destiné à sortir vite un produit utilisable.
 
 **Tout ce qui touche à l'argent — attendu rapidement après la V1**
 

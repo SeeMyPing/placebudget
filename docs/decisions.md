@@ -6,21 +6,29 @@ Les décisions priment sur la spec.
 
 | ID | Sujet | Décision |
 | --- | --- | --- |
-| N-01 | Stack | Go, en monolithe modulaire. Choix du propriétaire. Pas de microservices : une seule base, une seule équipe, et les rôles séparent déjà ce qui doit l'être. |
-| N-02 | Distribution | Application open source, auto-hébergeable, et vendue par abonnement sur placebudget.fr. |
-| N-03 | Portail d'abonnement | Application distincte, dans un dépôt privé. |
-| N-04 | Exécution | placebudget.fr tourne en conteneurs serverless Scaleway. |
+| N-01 | Stack | Go, en monolithe modulaire. Choix du propriétaire. Pas de microservices : une seule base, une seule équipe. |
+| N-02 | Distribution | Application open source, à héberger soi-même. Un service hébergé sera peut-être étudié plus tard : rien n'est construit pour lui. |
+| N-03, N-04, N-07 | Portail d'abonnement, conteneurs serverless, vente par espace | **Abandonnés** avec N-02. |
+| N-11 | Neutralité | Aucun fournisseur imposé. Stockage, lecture des factures et notifications sont des briques au choix de l'administrateur. Voir [modules.md](modules.md). |
+
+Choix techniques qui en découlent :
+
+| ID | Sujet | Choix |
+| --- | --- | --- |
+| N-12 | Stockages | `local` écrit dans le projet, tous les autres par rclone intégré comme bibliothèque, plutôt qu'un connecteur par fournisseur à maintenir. |
+| N-13 | Trajet des fichiers | Toujours par l'application : même parcours pour tous les stockages. |
+| N-14 | Base | PostgreSQL seulement. |
+| N-15 | Portée du choix | Un stockage par instance, pas un par utilisateur. Chaque document note où il se trouve : le choix par espace restera possible. |
 
 ## À valider
 
 | ID | Sujet | Proposition |
 | --- | --- | --- |
-| N-05 | Chiffrement | Une clé par espace, documents chiffrés dans le navigateur, le serveur peut déchiffrer. Voir [chiffrement.md](chiffrement.md). |
+| N-05 | Chiffrement | Une clé par espace, documents chiffrés par l'application avant stockage, le serveur peut déchiffrer. Voir [chiffrement.md](chiffrement.md). |
 | N-06 | Licence | AGPL-3.0 : qui propose le service en ligne avec une version modifiée doit publier ses changements. À fixer avant la première contribution extérieure, avec la règle qui la permet (DCO ou accord de contribution). |
-| N-07 | Ce qu'on vend | Un abonnement = un espace, sur une instance commune. Pas une instance par client : une base managée chacun coûterait trop cher pour des particuliers. |
-| N-08 | Double authentification | Application de codes (TOTP) à la place du SMS : gratuite, et utilisable en auto-hébergement. Remplace D-63 et D-64. |
+| N-08 | Double authentification | Application de codes (TOTP) à la place du SMS : gratuite, sans fournisseur. Remplace D-63 et D-64. |
 | N-09 | Photos HEIC | Obtenir un JPEG du navigateur si possible, plutôt qu'embarquer une bibliothèque de décodage. À essayer avant de choisir. |
-| N-10 | Export | Assemblé dans le navigateur, sans archive en clair côté serveur. Remplace D-83. |
+| N-10 | Export | Produit au fil du téléchargement, sans archive stockée. Remplace D-83. |
 
 ## Décisions fonctionnelles reprises
 
@@ -47,21 +55,21 @@ Issues de la première version. Leur numéro est conservé.
 | D-28 | Personnalisation des rappels | Par couverture : 3 rappels au plus, plus l'alerte de fin. Pas de préférence globale par compte. |
 | D-29 | Envoi immédiat | J-7 et J0 partent immédiatement. Le récapitulatif du jour D inclut les alertes prévues jusqu'à D+6. |
 | D-30 | Plafond atteint | L'alerte est reportée au récapitulatif suivant, sauf si son échéance est passée d'ici là. |
-| D-31 | Échec d'envoi TEM | Un seul nouvel essai au passage suivant du cron, puis statut `failed`, visible sur la fiche du bien. |
+| D-31 | Échec d'envoi | Un seul nouvel essai au passage suivant de la tâche quotidienne, puis statut `failed`, visible sur la fiche du bien. |
 | D-32 | Suppression du compte d'un propriétaire | Il doit d'abord transférer la propriété de ses espaces partagés ou les supprimer. |
 | D-38 | Premier espace et invitations | Pas d'espace par défaut pour qui s'inscrit avec une invitation en attente : il rejoint l'espace qui l'invite, sans avoir à choisir entre deux espaces. Un compte sans espace (invitation expirée, espace quitté) arrive sur le sélecteur, qui propose d'en créer un. |
 | D-39 | URL | Les chemins sont en français (`/espace/`, `/compte/`, `/invitations/…`) : ils font partie de l'interface. Les noms de routes restent en anglais. |
 | D-40 | Invitations en attente | Visibles par tous les membres sur la page de l'espace, et annulables par n'importe quel membre (mêmes droits pour tous). |
 | D-44 | Retirer un membre | Seul le propriétaire peut retirer un membre, après une page de confirmation. Le propriétaire lui-même ne peut pas être retiré. |
 | D-46 | Deux boutons de dépôt | « Prendre une photo » (`capture="environment"`, ouvre l'appareil photo) et « Choisir un fichier » (sans `capture`). Sur Android, `capture` ouvre directement l'appareil photo et empêche de choisir un PDF : un seul champ ne suffisait pas. |
-| D-48 | Documents refusés ou en double | Le fichier est supprimé du stockage, la ligne est conservée pour afficher à l'utilisateur le motif ou le lien vers l'original. |
-| D-54 | Version du modèle Mistral | Aucune version n'est écrite en dur : `MISTRAL_OCR_MODEL` doit être renseignée explicitement lors du passage à Mistral, et le démarrage refuse une valeur vide ou un alias finissant par `latest`. Les versions datées sont retirées au bout de quelques mois : il faudra la mettre à jour régulièrement. |
+| D-48 | Documents refusés ou en double | Le fichier n'est jamais stocké, la ligne est conservée pour afficher à l'utilisateur le motif ou le lien vers l'original. |
+| D-54 | Version du modèle de lecture | Aucune version n'est écrite en dur : le modèle doit être renseigné explicitement pour tout moteur extérieur, et le démarrage refuse une valeur vide ou un alias finissant par `latest`. Les versions datées sont retirées au bout de quelques mois : il faudra la mettre à jour régulièrement. |
 | D-55 | Ce que lit le modèle | Le modèle rend chaque valeur sous forme de texte, avec une confiance déclarée. La conversion en dates et en montants et les contrôles de vraisemblance (date future ou très ancienne, montant nul, négatif ou démesuré, catégorie inconnue, code pays invalide) sont faits par nous et abaissent la confiance plutôt que d'accepter la valeur. |
-| D-56 | Deux étapes dans le worker | Vérification (`uploaded → checking → verified`) puis lecture (`verified → extracting → extracted/failed`), chacune avec sa prise sous verrou. Un message rejoué après la vérification reprend directement à la lecture, sans rappeler l'OCR si elle est déjà faite. Filet de sécurité : une tâche quotidienne passe en échec les documents abandonnés par un worker planté (délai maximal : un jour). |
+| D-56 | Deux étapes dans le worker | Vérification (`uploaded → checking → verified`) puis lecture (`verified → extracting → extracted/failed`), chacune avec sa prise sous verrou. Un message rejoué après la vérification reprend directement à la lecture, sans rappeler l'OCR si elle est déjà faite. Filet de sécurité : une tâche quotidienne passe en échec les documents abandonnés par un worker planté (délai maximal : un jour). **Adapté par N-13** : la vérification se fait à la réception, seule la lecture reste une tâche de fond. |
 | D-58 | Questions toujours posées | État (neuf / occasion), vendeur professionnel ou particulier, pays d'achat : jamais lus sur le document, toujours demandés, avec la réponse la plus courante déjà cochée. Le pays reprend celui du vendeur quand il a été lu, sinon FR. |
 | D-61 | Enregistrement auprès du fabricant | L'écran de relecture rappelle que certaines garanties constructeur ne courent qu'après l'enregistrement du produit sur le site de la marque (spec, « Garantie constructeur »). |
 | D-62 | Pays d'achat | Saisi en code à deux lettres (FR, DE…), comme aujourd'hui. |
-| D-65 | Mistral | Les conditions de rétention sont validées : Mistral peut traiter des documents réels. `EXTRACTION_PROVIDER` reste à `fake` par défaut dans le code (local, tests) ; une instance passe à `mistral` par sa configuration, avec une version de modèle précise (D-54). |
+| D-65 | Mistral | Les conditions de rétention ont été validées par le propriétaire pour son usage. Le moteur par défaut est `none` : chaque administrateur choisit le sien. |
 | D-66 | Garantie constructeur d'un bien d'occasion | Aucune n'est estimée : elle court depuis la première vente, dont on ignore la date. L'utilisateur peut saisir lui-même sa date de fin depuis la fiche (« Saisir la garantie constructeur ») ; elle est alors traitée comme une garantie constructeur à part entière. |
 | D-67 | Ordre « qui appeler » | Quand plusieurs couvertures courent le même jour, la fiche les classe ainsi : garantie légale (gratuite, due par le vendeur), constructeur, extension, contrat de service, carte bancaire, autre. |
 | D-68 | Liste des biens | Écran d'accueil des comptes connectés. Les biens hors service y restent, avec une étiquette : c'est justement là que la garantie sert. Les biens archivés ont leur propre liste. Les documents en cours de lecture ou à relire sont signalés en tête. |
@@ -74,5 +82,6 @@ Issues de la première version. Leur numéro est conservé.
 | D-76 | Repousser une alerte | Depuis la fiche du bien, une fois l'alerte envoyée : une seule fois, pour 7 jours, et seulement si la couverture court encore à cette date. Le lien de l'e-mail (`/alertes/<id>/`) ouvre la fiche en basculant sur le bon espace, pour qui en est membre. |
 | D-77 | Alerte du dernier jour | Si une autre couverture prend le relais, l'action est de noter le nouvel interlocuteur ; sinon, de signaler aujourd'hui tout problème à l'interlocuteur actuel. |
 | D-78 | Rappels personnalisés | Par couverture : trois rappels au plus, plus l'alerte du dernier jour. Un rappel retiré est annulé, pas supprimé, pour garder l'historique de ce qui a été envoyé. |
-| D-82 | Déclenchement du cron | Tous les jours à 6 h UTC, soit 8 h à Paris l'été et 7 h l'hiver. |
-| D-84 | Suppression du compte | Depuis « Mon compte », après une page qui annonce ce qui disparaît et propose l'export, et avec le mot de passe actuel. Les espaces dont la personne est seule membre sont supprimés, et avec eux tous leurs documents, fichiers stockés compris (D-19, confirmé) ; ceux qu'elle possède avec d'autres bloquent la suppression tant qu'ils ne sont pas transférés ou supprimés (D-32) ; ceux des autres restent, sans elle. Sont aussi effacés son export, les e-mails envoyés à son adresse et les invitations qui lui étaient adressées. Dans les espaces des autres, « déposé par » et « invité par » deviennent vides. L'effacement est immédiat : pas de délai de grâce. || D-85 | Page de présentation | Rédigée en dernier. |
+| D-82 | Tâche quotidienne | Planifiée par l'application, à 8 h dans le fuseau de l'instance (`TZ`, Europe/Paris par défaut). Heure réglable. |
+| D-84 | Suppression du compte | Depuis « Mon compte », après une page qui annonce ce qui disparaît et propose l'export, et avec le mot de passe actuel. Les espaces dont la personne est seule membre sont supprimés, et avec eux tous leurs documents, fichiers stockés compris (D-19, confirmé) ; ceux qu'elle possède avec d'autres bloquent la suppression tant qu'ils ne sont pas transférés ou supprimés (D-32) ; ceux des autres restent, sans elle. Sont aussi effacés son export, les e-mails envoyés à son adresse et les invitations qui lui étaient adressées. Dans les espaces des autres, « déposé par » et « invité par » deviennent vides. L'effacement est immédiat : pas de délai de grâce. |
+| D-85 | Page de présentation | Rédigée en dernier. |

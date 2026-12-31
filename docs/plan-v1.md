@@ -2,13 +2,14 @@
 
 Les tickets GitHub font foi pour le détail et l'avancement. Ce document donne l'ordre et le pourquoi.
 
-## Trois jalons
+## Quatre jalons
 
 1. **Socle et chiffrement.** Rien n'est stocké avant que le chiffrement soit écrit et relu : le rajouter après obligerait à migrer des données réelles.
-2. **Produit.** Déposer, lire, calculer, alerter, exporter.
-3. **Ouverture.** Auto-hébergement, lien avec le portail d'abonnement, publication du code.
+2. **Produit.** Déposer, stocker où l'on veut, lire, calculer, alerter, exporter.
+3. **Ouverture.** Installation, guides, publication du code.
+4. **Après la V1.** Des briques en plus. Rien n'y bloque la V1.
 
-Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espaces, dépôt, lecture factice, biens.
+Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espaces, stockage local, dépôt, lecture factice, biens. Les autres stockages et moteurs de lecture s'ajoutent ensuite sans toucher au reste.
 
 ## Épopées et tickets
 
@@ -26,19 +27,18 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | #16 Base de données et migrations | #13, #14, #15 |  |
 | #17 Tâches de fond | #16 |  |
 | #18 Pages, sécurité HTTP et journaux | #13, #14 |  |
+| #61 Briques interchangeables | #13, #14 |  |
 
 **Chiffrement** (#2) : Le modèle de `docs/chiffrement.md`, terminé et relu avant de stocker la moindre donnée.
 
 | Ticket | Dépend de | |
 | --- | --- | --- |
-| #19 Vérifier le gestionnaire de clés Scaleway | — | manuel |
 | #20 Chiffrement des valeurs | #14 | sensible |
-| #21 Clé racine dans un fichier | #20 | sensible |
-| #22 Clé racine chez Scaleway | #19, #21 | sensible |
-| #23 Clés d'espace, de compte et d'empreinte | #21, #16 | sensible |
-| #24 Documents chiffrés dans le navigateur | #20, #18 | sensible |
+| #21 Clé racine dans un fichier | #20, #61 | sensible |
+| #23 Clés d'espace, de compte, d'empreinte et d'instance | #21, #16 | sensible |
+| #24 Chiffrement des documents | #20, #23 | sensible |
 | #25 Rotation des clés | #23, #17 | sensible |
-| #26 Relecture de sécurité du chiffrement | #22, #23, #24 | manuel |
+| #26 Relecture de sécurité du chiffrement | #23, #24 | manuel |
 
 **Comptes et connexion** (#3) : Remplace ce que Django fournissait. Code sensible : relecture humaine obligatoire.
 
@@ -48,7 +48,7 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | #29 Connexion et sessions | #28 | sensible |
 | #30 Mot de passe oublié et changement d'adresse | #29 | sensible |
 | #31 Double authentification par application | #29, #23 | sensible |
-| #27 Envoi des e-mails | #17 |  |
+| #27 Envoi des e-mails | #17, #61 |  |
 
 **Espaces et partage** (#4) : L'espace est la racine de toutes les données. L'isolation est la règle de sécurité numéro un.
 
@@ -56,7 +56,6 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | --- | --- | --- |
 | #32 Espaces, appartenance et isolation | #29, #23, #26 | sensible |
 | #33 Invitations et membres | #32 | sensible |
-| #34 Droits d'un espace | #32 |  |
 
 ### Jalon 2. Produit
 
@@ -64,20 +63,29 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 
 | Ticket | Dépend de | |
 | --- | --- | --- |
-| #35 Stockage des fichiers | #15, #18 |  |
-| #36 Dépôt depuis le navigateur | #35, #24, #34 |  |
+| #36 Dépôt depuis le navigateur | #35, #24, #32 |  |
 | #37 Contrôle du document | #36, #17 |  |
 | #38 Consulter et supprimer un document | #37 |  |
 | #39 Photos HEIC | #37 |  |
+
+**Stockage au choix** (#59) : Mettre ses fichiers où l'on veut, sans rien changer pour l'utilisateur.
+
+| Ticket | Dépend de | |
+| --- | --- | --- |
+| #35 Stockage des fichiers | #15, #61 |  |
+| #62 S3, WebDAV et SFTP | #35 |  |
+| #63 Dropbox, Google Drive et OneDrive | #62, #23 | sensible |
+| #64 Changer de stockage | #62, #37 |  |
 
 **Lecture des factures** (#6) : Pré-remplir la fiche sans jamais inventer une valeur.
 
 | Ticket | Dépend de | |
 | --- | --- | --- |
-| #40 Moteur de lecture et contrôle des champs | #37 |  |
+| #40 Moteur de lecture et contrôle des champs | #37, #61 |  |
 | #41 Moteur Mistral | #40 |  |
+| #65 Moteur compatible OpenAI | #40 |  |
 | #43 Écran de relecture | #40, #42 |  |
-| #44 Mesurer la qualité de lecture | #41 |  |
+| #44 Mesurer la qualité de lecture | #41, #65 |  |
 
 **Biens et garanties** (#7) : Répondre en un écran : suis-je couvert, par qui, jusqu'à quand.
 
@@ -110,21 +118,24 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | Ticket | Dépend de | |
 | --- | --- | --- |
 | #53 Image et `docker compose` d'installation | #50, #52 |  |
-| #54 Guide d'installation, sauvegarde et mise à jour | #53 |  |
-
-**Ce dont placebudget.fr a besoin** (#11) : Les points d'accroche, sans rien qui parle de prix ou d'infrastructure.
-
-| Ticket | Dépend de | |
-| --- | --- | --- |
-| #55 API pour le portail d'abonnement | #34, #33 | sensible |
-| #56 File Scaleway et e-mails TEM | #17, #27 |  |
+| #54 Guide d'installation, sauvegarde et mise à jour | #53, #63, #64, #65 |  |
 
 **Ouverture du code** (#12) : Rendre le dépôt public sans regret.
 
 | Ticket | Dépend de | |
 | --- | --- | --- |
-| #57 Licence et règles de contribution | #14 |  |
-| #58 Revue avant publication | #57, #54, #55 | manuel |
+| #57 Licence et règles de contribution | #14, #62 |  |
+| #58 Revue avant publication | #57, #54 | manuel |
+
+### Jalon 4. Après la V1
+
+**Briques en plus** (#60) : Élargir les choix une fois la V1 utilisée. Rien ici ne bloque la V1.
+
+| Ticket | Dépend de | |
+| --- | --- | --- |
+| #66 Connexion par OpenID Connect | #31 | sensible |
+| #67 Alertes par webhook et ntfy | #50 |  |
+| #68 Clé racine dans un coffre-fort externe | #25 | sensible |
 
 ## Travailler avec l'usine à PR
 
