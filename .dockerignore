@@ -1,0 +1,10 @@
+# Only what the build needs, so that no secret or local data enters the context.
+*
+!go.mod
+!go.sum
+!cmd
+!internal
+**/.env
+**/*.secret
+**/*.key
+**/*.pem

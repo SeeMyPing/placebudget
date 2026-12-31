@@ -38,8 +38,9 @@ internal/
 migrations/           goose
 ```
 
-- Un paquet n'importe un autre domaine que par ses fonctions publiques, jamais par ses tables.
-- Un domaine ne connaît que l'interface d'une brique, jamais une implémentation. Seul `cmd/placebudget` les assemble. Un test vérifie ces deux règles.
+- Un paquet n'importe un autre domaine que par ses fonctions publiques, jamais par ses tables. L'accès aux tables vit dans un sous-paquet, réservé à son domaine.
+- Un domaine ne connaît que l'interface d'une brique, jamais une implémentation. Seul `cmd/placebudget` les assemble.
+- Les tests de `internal/architecture` vérifient ces règles, et que le chiffrement reste dans `internal/crypto`.
 - `pgx` et `sqlc` pour la base, `html/template` et HTMX pour les pages, `slog` pour les journaux. Pas de framework, pas d'ORM, pas de SPA.
 
 Les briques, leurs implémentations et la façon d'en ajouter une sont dans [modules.md](modules.md).
