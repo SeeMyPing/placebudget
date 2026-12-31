@@ -22,7 +22,7 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | Ticket | Dépend de | |
 | --- | --- | --- |
 | #13 Squelette Go et rôles | — |  |
-| #14 CI et contrôles | #13 |  |
+| #14 Contrôles d'architecture et de dépendances | #13 |  |
 | #15 Environnement local | #13 |  |
 | #16 Base de données et migrations | #13, #14, #15 |  |
 | #17 Tâches de fond | #16 |  |
@@ -47,7 +47,9 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | #28 Inscription et vérification de l'adresse | #16, #18, #27 | sensible |
 | #29 Connexion et sessions | #28 | sensible |
 | #30 Mot de passe oublié et changement d'adresse | #29 | sensible |
-| #31 Double authentification par application | #29, #23 | sensible |
+| #31 Double authentification : base et application de codes | #29, #23 | sensible |
+| #75 Code par e-mail | #31, #27 | sensible |
+| #76 Passkey | #31 | sensible |
 | #27 Envoi des e-mails | #17, #61 |  |
 
 **Espaces et partage** (#4) : L'espace est la racine de toutes les données. L'isolation est la règle de sécurité numéro un.
@@ -129,8 +131,8 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 
 | Ticket | Dépend de | |
 | --- | --- | --- |
-| #57 Licence et règles de contribution | #14, #62 |  |
-| #58 Revue avant publication | #57, #54 | manuel |
+| #57 Accueil des contributeurs | #15, #35 |  |
+| #58 Revue avant la première version | #57, #54, #75, #76 | manuel |
 
 ### Jalon 4. Après la V1
 
@@ -141,10 +143,13 @@ Chemin le plus court vers une démonstration : socle, chiffrement, comptes, espa
 | #66 Connexion par OpenID Connect | #31 | sensible |
 | #67 Alertes par webhook et ntfy | #50 |  |
 | #68 Clé racine dans un coffre-fort externe | #25 | sensible |
+| #77 Code par SMS | #75, #61 | sensible |
+| #78 Connecteur SMS OVHcloud | #77 |  |
+| #79 Connecteur SMS Twilio | #77 |  |
 
 ## Travailler avec l'usine à PR
 
-- Un ticket ne reçoit l'étiquette `agent` que lorsque ses dépendances sont fusionnées.
-- Les tickets `manuel` ne la reçoivent jamais.
+- **Le mainteneur seul** pose l'étiquette `agent`, ticket par ticket, une fois ses dépendances fusionnées.
+- Jamais sur un ticket `manuel`, ni sur un ticket écrit par quelqu'un d'extérieur : son auteur peut le modifier après coup. Le réécrire dans un nouveau ticket.
 - Une PR issue d'un ticket `sensible` est relue ligne à ligne par un humain, même si la relecture automatique est favorable.
-- Quand le dépôt sera public, n'importe qui pourra commenter : ne confier à l'usine que des tickets écrits par l'équipe, conversation verrouillée.
+- L'usine verrouille la conversation des tickets et des PR qu'elle traite. Relire les commentaires déjà présents avant de poser l'étiquette.

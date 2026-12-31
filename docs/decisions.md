@@ -11,6 +11,10 @@ Les décisions priment sur la spec.
 | N-03, N-04, N-07 | Portail d'abonnement, conteneurs serverless, vente par espace | **Abandonnés** avec N-02. |
 | N-11 | Neutralité | Aucun fournisseur imposé. Stockage, lecture des factures et notifications sont des briques au choix de l'administrateur. Voir [modules.md](modules.md). |
 | N-12 | Connecteurs de stockage | Un connecteur par fournisseur, écrit dans le projet. Pas de rclone. Choix du propriétaire. |
+| N-05 | Chiffrement | Une clé par espace, documents chiffrés par l'application avant stockage. Limite acceptée : l'administrateur de l'installation peut techniquement tout lire. Voir [chiffrement.md](chiffrement.md). |
+| N-06 | Licence | AGPL-3.0 : qui propose une version modifiée en ligne doit publier son code. Les contributions arrivent sous la même licence, sans rien à signer. Conséquence : changer de licence plus tard demanderait l'accord de chaque contributeur. |
+| N-08 | Double authentification | Facultative, au choix de chaque personne : code par e-mail, application de codes ou passkey. Le SMS viendra après la V1, avec un connecteur OVH et un Twilio. Remplace D-63 et D-64. |
+| N-17 | Développement ouvert | Dépôt et tickets publics. Tout passe par une PR, avec CI verte et accord du mainteneur. Les conversations des tickets et des PR confiés aux agents sont verrouillées. |
 
 Choix techniques qui en découlent :
 
@@ -24,9 +28,6 @@ Choix techniques qui en découlent :
 
 | ID | Sujet | Proposition |
 | --- | --- | --- |
-| N-05 | Chiffrement | Une clé par espace, documents chiffrés par l'application avant stockage, le serveur peut déchiffrer. Voir [chiffrement.md](chiffrement.md). |
-| N-06 | Licence | AGPL-3.0 : qui propose le service en ligne avec une version modifiée doit publier ses changements. À fixer avant la première contribution extérieure, avec la règle qui la permet (DCO ou accord de contribution). |
-| N-08 | Double authentification | Application de codes (TOTP) à la place du SMS : gratuite, sans fournisseur. Remplace D-63 et D-64. |
 | N-09 | Photos HEIC | Obtenir un JPEG du navigateur si possible, plutôt qu'embarquer une bibliothèque de décodage. À essayer avant de choisir. |
 | N-10 | Export | Produit au fil du téléchargement, sans archive stockée. Remplace D-83. |
 | N-16 | Langue des messages d'exploitation | Journaux et erreurs de démarrage en anglais, comme le code : ils s'adressent à l'administrateur, pas aux utilisateurs. |

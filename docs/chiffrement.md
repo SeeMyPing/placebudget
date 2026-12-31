@@ -1,6 +1,6 @@
 # Chiffrement
 
-**Statut : proposition à valider (N-05).** Rien n'est codé avant cette validation.
+**Statut : modèle validé (N-05).**
 
 ## En bref
 
@@ -78,6 +78,9 @@ Les **données associées** lient chaque valeur à sa place : version du format,
 | Nom de l'espace | Clé d'espace |
 | Empreinte du fichier, pour détecter les doublons | HMAC-SHA-256 avec la clé d'empreinte de l'espace |
 | Secret de double authentification | Clé de compte |
+| Numéro de téléphone (code par SMS) | Clé de compte |
+| Code reçu par e-mail ou SMS | HMAC-SHA-256 avec la clé de compte : un code de six chiffres se devinerait à partir d'une simple empreinte |
+| Passkey | Clé publique, **en clair** : elle ne permet pas de se connecter |
 | Jeton d'accès au stockage (Dropbox, Drive, OneDrive) | Clé d'instance |
 | Mot de passe | Argon2id |
 | Jetons de session, d'invitation, de réinitialisation ; codes de secours | Empreinte SHA-256 de valeurs aléatoires d'au moins 128 bits |

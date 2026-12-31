@@ -14,6 +14,7 @@ Application web en Go qui lit les factures déposées, en déduit les garanties 
 - Quand la spec est muette, on **demande**, et on note la question dans `docs/decisions.md`. On n'invente pas.
 - Chaque migration est réversible, sinon on explique pourquoi.
 - Toute nouvelle dépendance se justifie dans la PR.
+- `scripts/check.sh` lance tous les contrôles, ici comme en CI. Un nouveau contrôle s'ajoute dans ce script.
 
 ## Langues
 
@@ -35,7 +36,7 @@ Application web en Go qui lit les factures déposées, en déduit les garanties 
 - Tout chiffrement passe par `internal/crypto`. Aucun autre paquet n'importe `crypto/aes` ou `crypto/cipher`.
 - Un fichier déposé n'est jamais écrit en clair sur disque, même temporairement.
 - Aucun secret dans le dépôt. Toute variable d'environnement est documentée dans `.env.example`.
-- **Ce dépôt sera public** : aucune donnée personnelle ni détail d'une instance réelle, y compris dans les tickets.
+- **Ce dépôt est public** : aucune donnée personnelle ni détail d'une instance réelle, y compris dans les tickets.
 
 ## Modules
 

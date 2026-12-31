@@ -10,7 +10,8 @@ PlaceBudget ne dépend d'aucun fournisseur. Ce qui parle à l'extérieur est une
 | Lecture des factures | `none`, `mistral`, `openai` (toute API compatible) | `none` | |
 | Notifications | `smtp` | `smtp` | Webhook, ntfy |
 | Clé racine | `file` | `file` | Coffre-fort externe |
-| Connexion | Mot de passe et double authentification | | OpenID Connect |
+| Connexion | Mot de passe, plus une double authentification facultative : e-mail, application ou passkey | | OpenID Connect |
+| SMS, pour la double authentification | | Aucun | `ovh`, `twilio` |
 
 **La base reste PostgreSQL.** Ce n'est pas un fournisseur : c'est un logiciel libre, disponible partout. En gérer une seconde doublerait les requêtes, les migrations et les tests.
 
