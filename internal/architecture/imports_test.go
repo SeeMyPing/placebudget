@@ -44,10 +44,10 @@ func TestForbiddenImportsAreRefused(t *testing.T) {
 		{"cmd/placebudget", "crypto/aes"},
 
 		{"internal/documents", "internal/modules/storage/local"},
-		{"internal/web", "internal/modules/reader/mistral"},
+		{"internal/web", "internal/modules/reader/remote"},
 		{"internal/platform/config", "internal/modules/notify/smtp"},
 		{"internal/modules/storage", "internal/modules/storage/local"},
-		{"internal/modules/reader/mistral", "internal/modules/storage/local"},
+		{"internal/modules/reader/remote", "internal/modules/storage/local"},
 
 		{"internal/alerts", "internal/coverages/queries"},
 		{"internal/alerts", "internal/coverages/internal/queries"},
@@ -68,8 +68,8 @@ func TestAllowedImportsAreAccepted(t *testing.T) {
 
 		{"cmd/placebudget", "internal/modules/storage/local"},
 		{"internal/documents", "internal/modules/storage"},
-		{"internal/modules/storage/dropbox", "internal/modules/storage"},
-		{"internal/modules/storage/dropbox", "internal/modules/storage/oauth"},
+		{"internal/modules/storage/example", "internal/modules/storage"},
+		{"internal/modules/storage/example", "internal/modules/storage/oauth"},
 
 		{"internal/alerts", "internal/coverages"},
 		{"internal/coverages", "internal/coverages/queries"},
