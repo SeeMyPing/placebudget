@@ -1,0 +1,55 @@
+# Development environment: `docker compose up` on a fresh clone is enough.
+# Not meant for production. Everything is published on this machine only.
+name: placebudget
+
+services:
+  app:
+    # Debian rather than Alpine: `go test -race` needs a C compiler and glibc.
+    image: golang:1.27-trixie
+    entrypoint: ["/src/scripts/dev-entrypoint.sh"]
+    working_dir: /src
+    init: true
+    environment:
+      APP_ROLE: all
+      HOME: /cache
+      GOPATH: /cache/go
+      # The Git metadata is not always readable from the container, for example in a worktree.
+      GOFLAGS: -buildvcs=false
+    volumes:
+      - .:/src
+      - go-cache:/cache
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      mailpit: { condition: service_started }
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: placebudget
+      # Not a secret: the port is not published, and the data is fictitious.
+      POSTGRES_PASSWORD: placebudget
+    configs:
+      - source: create-test-database
+        target: /docker-entrypoint-initdb.d/create-test-database.sql
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: the temporary server of the first startup only listens on a socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "placebudget"]
+      interval: 2s
+      retries: 30
+
+  # Catches every e-mail: nothing ever leaves this machine.
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports: ["127.0.0.1:8025:8025"]
+
+configs:
+  # `make test` must never touch the development data.
+  create-test-database:
+    content: CREATE DATABASE placebudget_test;
+
+volumes:
+  postgres:
+  go-cache:

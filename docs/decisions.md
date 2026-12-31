@@ -31,6 +31,7 @@ Choix techniques qui en découlent :
 | N-09 | Photos HEIC | Obtenir un JPEG du navigateur si possible, plutôt qu'embarquer une bibliothèque de décodage. À essayer avant de choisir. |
 | N-10 | Export | Produit au fil du téléchargement, sans archive stockée. Remplace D-83. |
 | N-16 | Langue des messages d'exploitation | Journaux et erreurs de démarrage en anglais, comme le code : ils s'adressent à l'administrateur, pas aux utilisateurs. |
+| N-18 | Format du fichier de clé racine | 32 octets aléatoires, en base64 sur une ligne, lisibles par leur seul propriétaire : le texte se copie facilement dans un gestionnaire de mots de passe. L'environnement local crée déjà sa clé ainsi. À confirmer avec #21, qui lira ce fichier. |
 
 ## Décisions fonctionnelles reprises
 
