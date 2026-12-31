@@ -1,0 +1,33 @@
+name: Bug
+description: Quelque chose ne marche pas comme prévu.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Ce ticket est public.** Retirez les secrets, les adresses e-mail et les vraies factures des journaux et des captures."
+  - type: textarea
+    id: observe
+    attributes:
+      label: Ce qui se passe, et ce que vous attendiez
+    validations: { required: true }
+  - type: textarea
+    id: reproduire
+    attributes:
+      label: Comment le reproduire
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: Numéro de version ou de commit
+    validations: { required: true }
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Installation
+      description: Stockage, moteur de lecture, navigateur, système. Sans aucun secret.
+  - type: textarea
+    id: journaux
+    attributes:
+      label: Journaux
+      render: text

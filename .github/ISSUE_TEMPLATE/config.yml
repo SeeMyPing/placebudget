@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Faille de sécurité
+    url: https://github.com/SeeMyPing/placebudget/security/advisories/new
+    about: Signalement privé. N'ouvrez pas de ticket public.
+  - name: Question ou idée à discuter
+    url: https://github.com/SeeMyPing/placebudget/discussions
+    about: Aide à l'installation, questions, idées pas encore précises.

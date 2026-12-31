@@ -23,3 +23,11 @@ Les fichiers sont chiffrés avant d'être confiés au stockage, quel qu'il soit.
 - [Plan](docs/plan-v1.md)
 - [Décisions et questions ouvertes](docs/decisions.md)
 - [Conventions du dépôt](CLAUDE.md)
+
+## Contribuer
+
+Bugs, idées, connecteurs : voir [CONTRIBUTING.md](CONTRIBUTING.md). Une faille se signale en privé : [SECURITY.md](SECURITY.md).
+
+## Licence
+
+[AGPL-3.0](LICENSE). Vous pouvez utiliser, modifier et héberger PlaceBudget. Si vous proposez une version modifiée en ligne, vous devez en publier le code.
